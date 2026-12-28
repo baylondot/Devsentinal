@@ -1,6 +1,6 @@
 # ShelfLife
 
-**Inventory intelligence for less waste.** ShelfLife is a student project combining a static web frontend, a FastAPI backend, SQLite inventory storage, and a scikit-learn demand forecasting pipeline.
+**Inventory intelligence for less waste.** ShelfLife is a student project combining a static web frontend, a FastAPI backend, SQLite inventory storage, and a scikit-learn demand forecasting pipeline. The project has been submitted as part of the PFA course by 2025-AI-397-2025-AI-392-,2025-AI-401,2025-AI-421
 
 ## What the machine-learning model does
 
