@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfLife — Inventory intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="mark">s.</span><span>ShelfLife<small>INVENTORY INTELLIGENCE</small></span></a>
+  <div class="workspace">● <span>Market Street Grocery<small>DEMO WORKSPACE</small></span></div>
+  <p class="nav-label">WORKSPACE</p>
+  <nav><button class="nav active" data-view="overview">▦ Overview</button><button class="nav" data-view="inventory">▤ Inventory</button><button class="nav" data-view="insights">⌁ Waste insights</button><button class="nav" data-view="model">◈ Model lab</button></nav>
+  <div class="side-note"><b>Less waste starts here.</b><p>Turn inventory signals into better decisions.</p></div>
+</aside>
+<main>
+<header><div><span class="eyebrow">INVENTORY INTELLIGENCE</span><h1 id="page-title">Overview</h1></div><div class="header-actions"><span id="api-status">Connecting…</span><button class="primary" id="add-open">＋ Add inventory</button></div></header>
+<section class="view active" id="overview">
+<p class="intro">A clearer picture of what you have, what moves, and what needs attention.</p>
+<div class="metrics">
+ <article><span>Tracked products</span><strong id="m-skus">—</strong><small>Active inventory items</small></article>
+ <article><span>Units on hand</span><strong id="m-units">—</strong><small>Across tracked products</small></article>
+ <article><span>Inventory value</span><strong id="m-value">—</strong><small>Based on entered unit costs</small></article>
+ <article class="alert"><span>Expiring in 3 days</span><strong id="m-expiring">—</strong><small>Products needing attention</small></article>
+</div>
+<div class="grid">
+ <section class="panel"><div class="panel-title"><div><span class="eyebrow">NEEDS ATTENTION</span><h2>Priority inventory</h2></div><button class="link" data-goto="inventory">View inventory ↗</button></div>
+ <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>STOCK</th><th>DAILY SALES</th><th>EXPIRY</th><th>STATUS</th></tr></thead><tbody id="priority"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></section>
+ <section class="panel"><span class="eyebrow">MODEL STATUS</span><h2>Demand engine</h2><div class="model-status"><div class="orb">SL</div><div><b id="model-title">Checking model</b><p id="model-desc">Connecting to forecasting service.</p></div></div><div class="mini"><span>Forecast method</span><b>Random Forest</b></div><div class="mini"><span>Validation</span><b>Time-series CV</b></div><button class="secondary full" data-goto="model">Explore model lab ↗</button></section>
+</div>
+<section class="panel approach"><span class="eyebrow">THE SHELFLIFE APPROACH</span><h2>From stock data to smarter action.</h2><div class="three"><div><small>01</small><b>Track</b><p>Keep quantities, daily movement and expiry dates in one place.</p></div><div><small>02</small><b>Forecast</b><p>Use historical demand signals to estimate near-term sales.</p></div><div><small>03</small><b>Act</b><p>Spot potential surplus early and prioritise the right stock.</p></div></div></section>
+</section>
+<section class="view" id="inventory"><div class="section-head"><p class="intro">A working list of the products currently on your shelves.</p><button class="primary" id="add-open-2">＋ Add product</button></div><section class="panel"><div class="panel-title"><div><span class="eyebrow">STOCK REGISTER</span><h2>All inventory</h2></div><span id="item-count" class="count">0 PRODUCTS</span></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>SKU</th><th>QUANTITY</th><th>DAILY SALES</th><th>EXPIRY</th><th></th></tr></thead><tbody id="all-items"></tbody></table></div></section></section>
+<section class="view" id="insights"><p class="intro">Understand which stock may outlast its remaining shelf life.</p><div class="grid insight-grid"><section class="panel"><span class="eyebrow">STOCK AT RISK</span><h2>Risk assessment</h2><p class="muted">Demand forecast compared with current quantity and days to expiry. This is a surplus score, not a spoilage probability.</p><div id="risk-list">Train the model to calculate demand-informed risk.</div></section><section class="panel"><span class="eyebrow">HOW IT WORKS</span><h2>Understand the score</h2><div class="formula"><span>Projected sales</span><b>Forecast × days remaining</b></div><div class="formula"><span>Estimated surplus</span><b>Stock − projected sales</b></div><div class="formula"><span>Risk score</span><b>Surplus ÷ stock × 100</b></div><p class="muted">Assumes the next-day forecast is a rough daily rate over the remaining shelf-life window.</p></section></div></section>
+<section class="view" id="model"><p class="intro">A transparent view into the machine-learning workflow.</p><div class="grid"><section class="panel"><span class="eyebrow">TRAINING REPORT</span><h2>Model evaluation</h2><div id="report">No evaluation report loaded.</div></section><section class="panel"><span class="eyebrow">PIPELINE DESIGN</span><h2>One end-to-end pipeline</h2><ol class="pipeline"><li>ColumnTransformer</li><li>Numeric imputation + scaling</li><li>Categorical imputation + one-hot encoding</li><li>RandomForestRegressor</li></ol><p class="muted">Preprocessing is fitted inside each CV fold to reduce leakage.</p></section></div></section>
+<footer><span>© 2026 SHELFLIFE</span><span>INVENTORY INTELLIGENCE, WITH LESS WASTE.</span></footer>
+</main></div>
+<div class="backdrop" id="modal"><form id="item-form" class="modal"><div class="modal-title"><div><span class="eyebrow">INVENTORY REGISTER</span><h2>Add a product</h2></div><button type="button" id="close-modal">×</button></div>
+<label>Product name<input name="name" required placeholder="Fresh blueberries"></label>
+<div class="form-row"><label>Category<select name="category"><option>Produce</option><option>Dairy</option><option>Bakery</option><option>Pantry</option><option>Meat & Seafood</option><option>Frozen</option><option>Other</option></select></label><label>SKU<input name="sku" required placeholder="PRD-001"></label></div>
+<div class="form-row"><label>Quantity<input name="quantity" type="number" min="0" step=".1" required></label><label>Daily sales<input name="daily_sales" type="number" min="0" step=".1" value="0"></label></div>
+<div class="form-row"><label>Days to expiry<input name="days_to_expiry" type="number" min="0" required></label><label>Unit cost ($)<input name="unit_cost" type="number" min="0" step=".01" value="0"></label></div>
+<label class="check"><input name="perishable" type="checkbox" checked> Perishable product</label><p id="form-error" class="error"></p><button class="primary full">Save product</button></form></div>
+<div id="toast"></div><script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
