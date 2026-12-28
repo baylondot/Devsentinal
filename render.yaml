@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: shelflife-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt && python backend/scripts/train_model.py
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: shelflife-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SHELFLIFE_DATABASE_PATH
+        value: /var/data/shelflife.db
+      - key: SHELFLIFE_CORS_ORIGINS
+        value: https://YOUR-SITE.netlify.app
